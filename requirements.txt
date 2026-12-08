@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+# pyspark apenas para reproducao em Databricks fora do Kaggle

@@ -1,0 +1,81 @@
+tabela,variavel,tipo,descricao
+era5_lisboa_horario,—,TABELA,"Reanálise ERA5 horária (2010–2025) nos 4 nós da grelha de Lisboa, obtida via Open-Meteo Archive, com variáveis derivadas (STEP 4)"
+era5_lisboa_horario,timestamp,TIMESTAMP,Hora UTC do registo de reanálise
+era5_lisboa_horario,temperatura_2m,DOUBLE,Temperatura do ar a 2 m (°C)
+era5_lisboa_horario,humidade_relativa,LONG,Humidade relativa do ar a 2 m (%)
+era5_lisboa_horario,pressao_superficie,DOUBLE,Pressão atmosférica à superfície (hPa)
+era5_lisboa_horario,precipitacao,DOUBLE,Precipitação acumulada na hora (mm)
+era5_lisboa_horario,cobertura_nuvens,LONG,Cobertura de nuvens total (%)
+era5_lisboa_horario,velocidade_vento_10m,DOUBLE,Velocidade média do vento a 10 m (km/h)
+era5_lisboa_horario,direcao_vento_10m,LONG,"Direção do vento a 10 m (°, origem meteorológica)"
+era5_lisboa_horario,rajada_10m,DOUBLE,Rajada máxima a 10 m na hora (km/h)
+era5_lisboa_horario,ponto,STRING,Identificador do nó da grelha ERA5 (p1–p4)
+era5_lisboa_horario,latitude,DOUBLE,Latitude do nó da grelha (°N)
+era5_lisboa_horario,longitude,DOUBLE,Longitude do nó da grelha (°E)
+era5_lisboa_horario,ponto_orvalho,DOUBLE,Ponto de orvalho derivado da temperatura e humidade (fórmula de Magnus) (°C)
+era5_lisboa_horario,vento_u10,DOUBLE,"Componente zonal do vento a 10 m, derivada (m/s)"
+era5_lisboa_horario,vento_v10,DOUBLE,"Componente meridional do vento a 10 m, derivada (m/s)"
+era5_lisboa_horario,ano,INT,Ano do registo (coluna de partição)
+era5_lisboa_horario,—,TOTAL,561 024 registos
+era5_lisboa_horario,—,INTERVALO,2010-01-01 00:00 a 2025-12-31 23:00
+estacoes_ipma_registo,—,TABELA,"Registo oficial das 13 estações IPMA da área de Lisboa, obtido da API pública do IPMA (STEP 5)"
+estacoes_ipma_registo,id_estacao_ipma,LONG,Identificador oficial da estação no IPMA
+estacoes_ipma_registo,estacao_ipma,STRING,Nome oficial da estação no registo do IPMA
+estacoes_ipma_registo,latitude,DOUBLE,Latitude do nó da grelha (°N)
+estacoes_ipma_registo,longitude,DOUBLE,Longitude do nó da grelha (°E)
+estacoes_ipma_registo,—,TOTAL,13 registos
+estacoes_ipma_registo,—,INTERVALO,"— (registo de estações, sem série temporal)"
+obs_estacoes_diarias,—,TABELA,"Observações diárias históricas (2010–2025) das 5 estações WMO da área de Lisboa, fonte NOAA ISD via Meteostat, com merge ao nó ERA5 (STEP 5)"
+obs_estacoes_diarias,data,TIMESTAMP,Dia da observação
+obs_estacoes_diarias,tmed,DOUBLE,Temperatura média diária (°C)
+obs_estacoes_diarias,tmin,DOUBLE,Temperatura mínima diária (°C)
+obs_estacoes_diarias,tmax,DOUBLE,Temperatura máxima diária (°C)
+obs_estacoes_diarias,precipitacao,DOUBLE,Precipitação acumulada na hora (mm)
+obs_estacoes_diarias,direcao_vento,DOUBLE,Direção predominante do vento no dia (°)
+obs_estacoes_diarias,vento_medio,DOUBLE,Velocidade média diária do vento (km/h)
+obs_estacoes_diarias,rajada_max,DOUBLE,Rajada máxima diária reportada (km/h)
+obs_estacoes_diarias,pressao,DOUBLE,Pressão atmosférica média diária (hPa)
+obs_estacoes_diarias,id_wmo,STRING,Identificador WMO/NOAA-ISD da estação
+obs_estacoes_diarias,estacao,STRING,Nome da estação observada
+obs_estacoes_diarias,latitude,DOUBLE,Latitude do nó da grelha (°N)
+obs_estacoes_diarias,longitude,DOUBLE,Longitude do nó da grelha (°E)
+obs_estacoes_diarias,ponto_era5,STRING,Nó ERA5 mais próximo da estação (STEP 5)
+obs_estacoes_diarias,distancia_km_era5,DOUBLE,Distância haversine ao nó ERA5 mais próximo (km)
+obs_estacoes_diarias,ano,INT,Ano do registo (coluna de partição)
+obs_estacoes_diarias,—,TOTAL,21 436 registos
+obs_estacoes_diarias,—,INTERVALO,2010-01-01 00:00 a 2025-12-31 00:00
+avisos_ipma_wayback,—,TABELA,"Avisos reais do IPMA para Lisboa (LSB) capturados nos snapshots do Internet Archive, 2019–2025 (STEP 6)"
+avisos_ipma_wayback,snapshot_ts,STRING,Timestamp (UTC) do snapshot do Wayback Machine
+avisos_ipma_wayback,dia,TIMESTAMP,Dia do registo
+avisos_ipma_wayback,tipo,STRING,"Tipo de aviso meteorológico (Precipitação, Vento, …)"
+avisos_ipma_wayback,nivel,STRING,"Nível do aviso (yellow=amarelo, orange=laranja, red=vermelho)"
+avisos_ipma_wayback,inicio,STRING,Início da validade do aviso (emissão)
+avisos_ipma_wayback,fim,STRING,Fim da validade do aviso
+avisos_ipma_wayback,texto,STRING,Texto oficial do aviso emitido pelo IPMA
+avisos_ipma_wayback,nivel_num,LONG,"Nível do aviso em escala numérica (1 amarelo, 2 laranja, 3 vermelho)"
+avisos_ipma_wayback,—,TOTAL,90 registos
+avisos_ipma_wayback,—,INTERVALO,2019-01-08 00:00 a 2025-01-06 00:00
+avisos_lisboa_simulados,—,TABELA,"Série diária 2010–2025 de avisos simulados por limiares calibrados, com estado real nos dias amostrados (STEP 6)"
+avisos_lisboa_simulados,dia,TIMESTAMP,Dia do registo
+avisos_lisboa_simulados,precip_24h_mm,DOUBLE,"Precipitação acumulada em 24 h em Lisboa (mm; observação do Geofísico preferida, ERA5 como fallback)"
+avisos_lisboa_simulados,fonte_precip,STRING,Fonte do valor diário de precipitação (obs_geofisico | era5)
+avisos_lisboa_simulados,rajada_max_kmh,DOUBLE,Rajada máxima diária em Lisboa (km/h; máximo entre ERA5 e observações)
+avisos_lisboa_simulados,nivel_precip_simulado,LONG,Nível de aviso de precipitação simulado pelos limiares calibrados (0–3)
+avisos_lisboa_simulados,nivel_vento_simulado,LONG,Nível de aviso de vento simulado pelos limiares calibrados (0–3)
+avisos_lisboa_simulados,amostrado_wayback,BOOLEAN,Indica se o dia tem snapshot Wayback (true/false)
+avisos_lisboa_simulados,nivel_precip_real,DOUBLE,Nível real de aviso de precipitação no snapshot (0–3; nulo se dia não amostrado)
+avisos_lisboa_simulados,nivel_vento_real,DOUBLE,Nível real de aviso de vento no snapshot (0–3; nulo se dia não amostrado)
+avisos_lisboa_simulados,ano,INT,Ano do registo (coluna de partição)
+avisos_lisboa_simulados,—,TOTAL,5 844 registos
+avisos_lisboa_simulados,—,INTERVALO,2010-01-01 00:00 a 2025-12-31 00:00
+variavel_alvo,—,TABELA,"Alvos binários diários (chuva forte, vento forte, combinado) calculados sobre os valores observados (Célula 7)"
+variavel_alvo,dia,TIMESTAMP,Dia do registo
+variavel_alvo,precip_24h_mm,DOUBLE,"Precipitação acumulada em 24 h em Lisboa (mm; observação do Geofísico preferida, ERA5 como fallback)"
+variavel_alvo,fonte_precip,STRING,Fonte do valor diário de precipitação (obs_geofisico | era5)
+variavel_alvo,rajada_max_kmh,DOUBLE,Rajada máxima diária em Lisboa (km/h; máximo entre ERA5 e observações)
+variavel_alvo,alvo_chuva_forte,LONG,Alvo binário: 1 se precipitação 24 h > 20 mm
+variavel_alvo,alvo_vento_forte,LONG,Alvo binário: 1 se rajada máxima > 70 km/h
+variavel_alvo,alvo_combinado,LONG,Alvo binário: 1 se chuva forte OU vento forte
+variavel_alvo,ano,INT,Ano do registo (coluna de partição)
+variavel_alvo,—,TOTAL,5 844 registos
+variavel_alvo,—,INTERVALO,2010-01-01 00:00 a 2025-12-31 00:00
