@@ -45,6 +45,8 @@ Conclusão central: o problema dos alertas em Lisboa não e detetar o tempo seve
 
 ## Como reproduzir
 
+Versão executável no Kaggle: `falsos-alarmes-meteorologicos-lisboa-kaggle.ipynb` (célula de compatibilidade com DuckDB + dataset anexo; validada por simulação completa, reproduz as métricas da versão Databricks). Instruções de importação e anexação do dataset no início do próprio ficheiro.
+
 * Databricks: notebook executado de ponta a ponta (tabelas em workspace.meteo_lisboa).
 * Kaggle / Jupyter: ler os CSV de data/ (ex.: pd.read_csv em vez de spark.table('workspace.meteo_lisboa.<tabela>')) e executar por ordem; pandas, numpy, scikit-learn, xgboost e lightgbm chegam pré-instalados no Kaggle.
 * Sem credenciais, sem dados pessoais; fontes públicas (IPMA/OGIMET, ERA5/Copernicus, Wayback Machine).

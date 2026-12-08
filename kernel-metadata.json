@@ -1,10 +1,10 @@
 {
   "id": "gonaldomichael/falsos-alarmes-meteorologicos-lisboa",
   "title": "Falsos Alarmes Meteorologicos em Lisboa (2010-2025)",
-  "code_file": "falsos-alarmes-meteorologicos-lisboa.ipynb",
+  "code_file": "falsos-alarmes-meteorologicos-lisboa-kaggle.ipynb",
   "language": "python",
   "kernel_type": "notebook",
-  "is_private": "false",
+  "is_private": false,
   "enable_gpu": "false",
   "enable_internet": "true",
   "dataset_sources": [],
