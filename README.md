@@ -4,6 +4,9 @@ Estudo ponta-a-ponta de engenharia de Big Data sobre a qualidade dos alertas met
 
 ## Dataset
 
+**Título no Kaggle:** Avisos Meteorológicos, Chuva, Vento e Falsos Alarmes - ERA5, IPMA e Observações em Lisboa (2010-2025)
+
+> 561 mil registos horários da reanálise ERA5 em Lisboa (4 nós), observações diárias de estações, série de avisos simulados calibrados com avisos reais do IPMA (Wayback Machine) e 26 features prontas para modelação. Base do estudo "Falsos Alarmes Meteorológicos em Lisboa".
 Fontes: observações diárias das estações IPMA/OGIMET (4 estações), reanálise ERA5 (4 nós, horária, 2010-2025) e snapshots do Wayback Machine do site do IPMA (avisos reais por dia).
 
 | Ficheiro (data/) | Linhas | Conteúdo |
