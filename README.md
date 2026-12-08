@@ -41,7 +41,7 @@ Fontes: observações diárias das estações IPMA/OGIMET (4 estações), reaná
 | Vento forte | Logística | 0,479 | 0,798 |
 | Combinado | MLP | 0,472 | 0,765 |
 
-Conclusão central: o problema dos alertas em Lisboa não e detetar o tempo severo — e o limiar de disparo. Modelos simples bem calibrados não perdem para gradient boosting com 16 anos de dados e eventos raros (2,6%-11%).
+Conclusão central: o problema dos alertas em Lisboa não e detetar o tempo severo - e o limiar de disparo. Modelos simples bem calibrados não perdem para gradient boosting com 16 anos de dados e eventos raros (2,6%-11%).
 
 ## Como reproduzir
 
@@ -49,17 +49,17 @@ Conclusão central: o problema dos alertas em Lisboa não e detetar o tempo seve
 * Kaggle / Jupyter: ler os CSV de data/ (ex.: pd.read_csv em vez de spark.table('workspace.meteo_lisboa.<tabela>')) e executar por ordem; pandas, numpy, scikit-learn, xgboost e lightgbm chegam pré-instalados no Kaggle.
 * Sem credenciais, sem dados pessoais; fontes públicas (IPMA/OGIMET, ERA5/Copernicus, Wayback Machine).
 
-## Honestidade e limitações
+## Limitações
 
 * A série de avisos e simulada (calibrada com thresholds públicos do IPMA), não a série oficial.
-* Os avisos IPMA reais existem só nos dias com snapshot Wayback — cobertura parcial do teste.
+* Os avisos IPMA reais existem só nos dias com snapshot Wayback - cobertura parcial do teste.
 * Chuva forte tem apenas 18 eventos no teste; intervalos de confiança largos.
 * O LightGBM subconvergiu no alvo chuva (resultado mantido e documentado).
 
 ## Estrutura
 
-- falsos-alarmes-meteorologicos-lisboa.ipynb — notebook completo (26 células)
-- data/ — dataset completo (8 CSV + SHA256SUMS.txt)
+- falsos-alarmes-meteorologicos-lisboa.ipynb - notebook completo (26 células)
+- data/ - dataset completo (8 CSV + SHA256SUMS.txt)
 - requirements.txt, LICENSE (MIT), kernel-metadata.json (Kaggle)
 
 Licença: MIT. Citação: reutilização livre com atribuição.
